@@ -1,0 +1,22 @@
+# sentinel-net-blocker example configuration
+# Copy to config.toml and adjust. Response is dry-run unless --apply.
+
+[capture]
+interface = "eth0"
+
+[detection]
+window_seconds = 60
+port_scan_distinct_ports = 15
+syn_flood_count = 100
+ssh_bruteforce_count = 8
+ssh_port = 22
+alert_cooldown_seconds = 300
+
+[response]
+ban_ttl_seconds = 3600
+nft_table = "sentinel"
+nft_set = "blocklist"
+# Networks that must never be banned (your office, VPN egress, monitoring).
+allowlist = []
+# Lab only: allow banning private/loopback addresses. Keep false in prod.
+ban_private = false

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-net-blocker"
+version = "0.1.0"
+description = "Automated intrusion detection daemon: Scapy packet inspection for port scans, SYN floods and SSH brute force, with dynamic nftables blocklist and TTL bans."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["scapy==2.6.1"]
+
+[project.scripts]
+sentinel-net-blocker = "sentinel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"

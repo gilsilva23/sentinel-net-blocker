@@ -1,0 +1,26 @@
+[Unit]
+Description=sentinel-net-blocker intrusion detection daemon
+After=network-online.target nftables.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Run as a dedicated unprivileged user with only the capabilities needed:
+#   CAP_NET_RAW   - packet capture (Scapy raw socket)
+#   CAP_NET_ADMIN - nftables rule changes (only needed with --apply)
+# In dry-run mode (no --apply) CAP_NET_ADMIN can be dropped entirely.
+User=sentinel
+Group=sentinel
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ExecStart=/opt/sentinel-net-blocker/.venv/bin/sentinel-net-blocker \
+    --config /etc/sentinel-net-blocker/config.toml --apply
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

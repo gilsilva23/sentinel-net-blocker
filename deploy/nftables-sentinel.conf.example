@@ -1,0 +1,18 @@
+#!/usr/sbin/nft -f
+# Example nftables ruleset for sentinel-net-blocker.
+# Review carefully and merge into your existing ruleset — do not blindly
+# replace a production firewall. Load with: nft -f <file>
+# Bans are elements of the blocklist set with per-element timeouts, so
+# they expire automatically after the configured TTL.
+
+table inet sentinel {
+    set blocklist {
+        type ipv4_addr
+        flags timeout
+    }
+
+    chain input {
+        type filter hook input priority -10; policy accept;
+        ip saddr @blocklist counter drop
+    }
+}
