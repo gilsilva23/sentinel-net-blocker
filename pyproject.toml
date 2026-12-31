@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Automated intrusion detection daemon: Scapy packet inspection for port scans, SYN floods and SSH brute force, with dynamic nftables blocklist and TTL bans."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["scapy==2.6.1"]
+dependencies = ["scapy==2.8.0"]
 
 [project.scripts]
 sentinel-net-blocker = "sentinel.cli:main"
